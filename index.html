@@ -1388,7 +1388,26 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
     </div>
   </section>
 
-  <section id="check">
+  <section id="lab">
+    <div class="w">
+      <div class="lab-box rv">
+        <div>
+          <div class="ey">استعلام آنلاین</div>
+          <h2>پیگیری کارهای لابراتواری</h2>
+          <p>کد پیگیری که در مطب دریافت کرده‌اید را وارد کنید تا وضعیت روکش، بریج، لمینت یا پروتز و زمان تقریبی تحویل را ببینید.</p>
+        </div>
+        <div>
+          <form class="lab-form" id="labForm">
+            <input id="labCode" type="text" inputmode="numeric" placeholder="مثلاً: 1001" aria-label="کد پیگیری لابراتوار" required>
+            <button type="submit" class="btn g">بررسی وضعیت</button>
+          </form>
+          <div class="lab-res" id="labRes" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="check">
     <div class="w">
       <div class="chk-box rv">
         <div class="ey">راهنمای هوشمند</div>
@@ -1398,8 +1417,8 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
           <button type="button" class="sym-btn" data-sym="cold">درد با سرما یا شیرینی</button>
           <button type="button" class="sym-btn" data-sym="night">درد ضربان‌دار شبانه</button>
           <button type="button" class="sym-btn" data-sym="missing">جای خالی دندان</button>
-          <button type="button" class="sym-btn" data-sym="cosmetic">زردی یا لب‌پریدگی</button>
-          <button type="button" class="sym-btn" data-sym="gum">تورم یا خونریزی لثه</button>
+          <button type="button" class="sym-btn" data-sym="cosmetic">تغییر رنگ یا لب‌پریدگی</button>
+          <button type="button" class="sym-btn" data-sym="gum">ورم یا خونریزی لثه</button>
         </div>
         <div class="sym-out" id="symOut" role="status" aria-live="polite"></div>
       </div>
@@ -1601,26 +1620,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
     </div>
   </section>
 
-  <section id="lab">
-    <div class="w">
-      <div class="lab-box rv">
-        <div>
-          <div class="ey">استعلام آنلاین</div>
-          <h2>پیگیری کارهای لابراتواری</h2>
-          <p>کد پیگیری که در مطب دریافت کرده‌اید را وارد کنید تا وضعیت روکش، بریج، لمینت یا پروتز و زمان تقریبی تحویل را ببینید.</p>
-        </div>
-        <div>
-          <form class="lab-form" id="labForm">
-            <input id="labCode" type="text" inputmode="numeric" placeholder="مثلاً: 1001" aria-label="کد پیگیری لابراتوار" required>
-            <button type="submit" class="btn g">بررسی وضعیت</button>
-          </form>
-          <div class="lab-res" id="labRes" role="status" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="emg">
+<section id="emg">
     <div class="w">
       <div class="emg-box rv">
         <div class="emg-hd">
@@ -2178,7 +2178,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       urg: 'نیازمند بررسی سریع',
       urgCls: 'urg-high',
       service: 'جراحی',
-      desc: 'تورم لثه یا صورت ممکن است نشانه عفونت باشد و نیاز به معاینه دقیق دارد. در صورت تب یا مشکل در بلع فوراً به مراکز درمانی مراجعه کنید.'
+      desc: 'ورم یا التهاب لثه یا صورت ممکن است نشانه عفونت باشد و نیاز به معاینه دقیق دارد. در صورت تب یا مشکل در بلع فوراً به مراکز درمانی مراجعه کنید.'
     }
   };
 
