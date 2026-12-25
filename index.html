@@ -1996,7 +1996,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
 
   function fetchSheetTab(tabName) {
     var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-      '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tabName);
+      '/gviz/tq?tqx=out:json&headers=1&sheet=' + encodeURIComponent(tabName);
     return fetch(url, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (txt) {
@@ -2027,7 +2027,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
           rows = rows.slice(1);
         }
         return rows.map(function (row) {
-          var obj = {};
+          var obj = { _raw: (row.c || []).map(function (_, idx) { return cellVal(row, idx); }) };
           cols.forEach(function (k, idx) {
             if (k) obj[k] = cellVal(row, idx);
           });
@@ -2056,7 +2056,16 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
     var sec = document.getElementById('rev');
     var grid = document.getElementById('revGrid');
     if (!sec || !grid) return;
-    var valid = rows.filter(function (r) { return r.text && r.name; });
+    var valid = rows.map(function (r) {
+      var raw = r._raw || [];
+      return {
+        name: r.name || raw[0] || '',
+        rating: r.rating || raw[1] || '5',
+        text: r.text || raw[2] || ''
+      };
+    }).filter(function (r) {
+      return r.name && r.text && r.name.toLowerCase() !== 'name' && r.text.toLowerCase() !== 'text';
+    });
     if (!valid.length) return;
     grid.innerHTML = '';
     valid.forEach(function (r) {
