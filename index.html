@@ -1468,8 +1468,8 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
   </section>
 
   <!--
-  بخش‌های «قبل و بعد» و «نظرات بیماران» موقتاً مخفی شده‌اند.
-  به‌محض آماده شدن عکس‌های واقعی و نظرات، این کامنت را بردارید.
+  بخش «قبل و بعد» موقتاً مخفی شده است.
+  به‌محض آماده شدن عکس‌های واقعی، این کامنت را بردارید.
   <section id="gal">
     <div class="w">
       <div class="ey rv">قبل و بعد</div>
@@ -1501,17 +1501,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
     </div>
   </section>
 
-  <section id="rev">
-    <div class="w">
-      <div class="ey rv">نظرات بیماران</div>
-      <h2 class="rv">تجربه کسانی که اومدن</h2>
-      <div class="rg rv">
-        <div class="rc"><div class="s" aria-label="۵ ستاره از ۵">★★★★★</div><p>[متن نظر بیمار]</p><b>[نام بیمار]</b></div>
-        <div class="rc"><div class="s" aria-label="۵ ستاره از ۵">★★★★★</div><p>[متن نظر بیمار]</p><b>[نام بیمار]</b></div>
-        <div class="rc"><div class="s" aria-label="۵ ستاره از ۵">★★★★★</div><p>[متن نظر بیمار]</p><b>[نام بیمار]</b></div>
-      </div>
-    </div>
-  </section>
+
 
   -->
 
@@ -1996,7 +1986,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
 
   function fetchSheetTab(tabName) {
     var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-      '/gviz/tq?tqx=out:json&headers=1&sheet=' + encodeURIComponent(tabName);
+      '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tabName);
     return fetch(url, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (txt) {
@@ -2020,11 +2010,18 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
         });
         var hasLabels = cols.some(function (l) { return l !== ''; });
         var rows = table.rows;
+        var headerTokens = ['active','message','name','rating','text','code','type','status','eta'];
         if (!hasLabels && rows.length) {
-          cols = (rows[0].c || []).map(function (_, idx) {
+          var firstVals = (rows[0].c || []).map(function (_, idx) {
             return cellVal(rows[0], idx).toLowerCase();
           });
-          rows = rows.slice(1);
+          var looksLikeHeader = firstVals.some(function (v) {
+            return headerTokens.indexOf(v) !== -1;
+          });
+          if (looksLikeHeader) {
+            cols = firstVals;
+            rows = rows.slice(1);
+          }
         }
         return rows.map(function (row) {
           var obj = { _raw: (row.c || []).map(function (_, idx) { return cellVal(row, idx); }) };
