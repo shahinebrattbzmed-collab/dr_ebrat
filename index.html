@@ -1016,6 +1016,49 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
   box-shadow: 0 10px 24px rgba(25, 194, 168, .48);
 }
 
+
+/* Language Switcher (FA / TR / EN) */
+.lang-sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background .2s, color .2s;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active {
+  background: var(--acc);
+  color: #fff;
+}
+html[dir="ltr"] body {
+  font-family: Vazirmatn, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html[dir="ltr"] .nm {
+  font-family: inherit;
+  font-weight: 800;
+}
+html[dir="ltr"] .td b { text-align: left; }
+html[dir="ltr"] #fPhone { text-align: left !important; }
+html[dir="ltr"] header .pill { padding: 8px 12px; }
+@media (max-width: 520px) {
+  .logo { font-size: 1.2rem; }
+  .lang-btn { padding: 5px 6px; font-size: .68rem; }
+}
+
 /* Reveal */
 .js .rv { opacity: 0; translate: 0 22px; transition: opacity .75s, translate .75s; }
 .js .rv.in { opacity: 1; translate: 0 0; }
@@ -1062,6 +1105,11 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       <a href="#emg">اورژانس</a>
     </nav>
     <div class="hdr-act">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="fa">FA</button>
+        <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="تغییر تم روشن یا تاریک" title="تغییر تم">
         <svg class="ico moon-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         <svg class="ico sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1893,6 +1941,524 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       });
     });
   }
+})();
+</script>
+<script>
+(function () {
+  var D = {
+    fa: {
+      dir: 'rtl',
+      title: 'دکتر شاهین عبرت | دندانپزشک در ماکو',
+      logo: 'دکتر شاهین عبرت',
+      nav: { sv: 'خدمات', about: 'درباره دکتر', blog: 'مقالات', faq: 'سوالات', lab: 'پیگیری لابراتوار', emg: 'اورژانس', cta: 'رزرو نوبت' },
+      mob: { sv: 'خدمات', about: 'درباره دکتر', blog: 'مقالات', faq: 'سوالات رایج', lab: 'پیگیری کارهای لابراتواری', emg: 'راهنمای اورژانس', contact: 'رزرو نوبت و تماس' },
+      heroEy: 'دندانپزشکی در ماکو',
+      heroH1: 'لبخندی که <em class="nm">هر روز</em> دوستش داری',
+      heroLead: 'درمان ریشه، ترمیم، پروتز، جراحی، ایمپلنت و کارهای زیبایی، در مطبی آرام و کاملاً بهداشتی. پیش از هر کاری، مراحل و هزینه رو شفاف می‌گیم.',
+      heroCta1: 'رزرو نوبت',
+      heroCta2: 'مشاهده خدمات',
+      figcap: 'دکتر شاهین عبرت · دندانپزشک',
+      hrsLbl: 'ساعت کاری',
+      hrsVal: 'صبح‌ها ۹ تا ۱<br>عصرها ۴ تا ۸',
+      callLbl: 'تماس بگیرید',
+      addrLbl: 'آدرس',
+      addrShort: 'ماکو، پایین‌تر از بیمارستان فجر، ساختمان سام، طبقه ۱',
+      eduLbl: 'تحصیلات',
+      eduVal: 'دانشگاه علوم پزشکی تبریز، ورودی ۱۳۹۴',
+      svEy: 'خدمات',
+      svH2: 'کارهایی که انجام می‌دیم',
+      services: [
+        ['درمان ریشه', 'حفظ دندان‌های عمیقاً پوسیده یا آسیب‌دیده با درمان کانال ریشه و بی‌حسی مؤثر.', 'رزرو نوبت درمان ریشه ←'],
+        ['ترمیم', 'پر کردن و بازسازی دندان‌های پوسیده یا شکسته با مواد همرنگ دندان.', 'رزرو نوبت ترمیم ←'],
+        ['پروتز', 'روکش، بریج و دندان مصنوعی برای بازسازی عملکرد و ظاهر دندان‌ها.', 'رزرو نوبت پروتز ←'],
+        ['جراحی', 'کشیدن دندان و جراحی‌های دهان و دندان، با دقت و رعایت کامل اصول بهداشتی.', 'رزرو نوبت جراحی ←'],
+        ['ایمپلنت', 'جایگزینی دندان از دست‌رفته با ماندگاری بالا.', 'رزرو مشاوره ایمپلنت ←'],
+        ['کارهای زیبایی', 'بلیچینگ، لمینت و طراحی لبخند متناسب با چهره و سلیقه خودت.', 'رزرو مشاوره زیبایی ←']
+      ],
+      abEy: 'درباره دکتر',
+      abH2: 'دکتر <span class="nm" style="color:var(--acc);font-size:1.1em">شاهین عبرت</span>',
+      medBadge: 'شماره نظام پزشکی: ۱۹۲۷۸۸',
+      abBio: 'دندانپزشک و فارغ‌التحصیل دانشگاه علوم پزشکی تبریز (ورودی ۱۳۹۴). پس از دو سال فعالیت حرفه‌ای در زنجان، از بهار ۱۴۰۲ در ماکو مشغول به طبابت هستم. هدف ما درمانی آرام، تا حد ممکن بی‌درد، شفاف و متناسب با شرایط هر بیمار است.',
+      tl: [
+        ['۱۳۹۴', 'ورود به دانشگاه علوم پزشکی تبریز'],
+        ['بهار ۱۴۰۰', 'فارغ‌التحصیلی در رشته دندانپزشکی'],
+        ['۱۴۰۰ تا ۱۴۰۲', 'فعالیت حرفه‌ای در زنجان'],
+        ['بهار ۱۴۰۲', 'شروع طبابت در ماکو']
+      ],
+      whyH3: 'رویکرد درمانی و شرایط پرداخت',
+      why: [
+        ['شفافیت قبل از شروع', 'توضیح کامل مراحل و هزینه بعد از معاینه و پیش از انجام درمان.'],
+        ['رعایت کامل بهداشت و استریل', 'محیطی آرام و کنترل عفونت استاندارد در تمام مراحل.'],
+        ['بی‌حسی مؤثر و آرامش بیمار', 'اولویت ما کاهش اضطراب و انجام درمانی تا حد ممکن بدون درد است.'],
+        ['بیمه تکمیلی و پرداخت', 'صدور فاکتور رسمی جهت ارائه به بیمه‌های تکمیلی و امکان هماهنگی پرداخت مرحله‌ای در درمان‌های چندجلسه‌ای.']
+      ],
+      revEy: 'نظرات بیماران',
+      revH2: 'تجربه کسانی که اومدن',
+      blEy: 'مقالات',
+      blH2: 'دانستنی‌های دندان',
+      blBtn: 'مطالعه کامل ←',
+      blogCards: [
+        ['مراقبت روزانه', 'نخ دندان؛ چرا فقط مسواک کافی نیست؟', 'مسواک به فضای بین دندان‌ها نمی‌رسه. نخ دندان در پاک‌کردن این بخش‌ها کمک می‌کنه.'],
+        ['پس از درمان', 'بعد از جراحی دهان چه کنیم؟', 'نکات مهم مراقبت در ساعت‌ها و روزهای اول بعد از جراحی.'],
+        ['زیبایی', 'بلیچینگ چقدر ماندگاره؟', 'چه عواملی روی ماندگاری نتیجه اثر دارن و چطور اون رو حفظ کنیم.']
+      ],
+      fqEy: 'سوالات رایج',
+      fqH2: 'جواب سوال‌هات',
+      faqs: [
+        ['هر چند وقت یک‌بار معاینه کنم؟', 'معمولاً هر شش ماه؛ دکتر بر اساس وضعیت تو تصمیم می‌گیره.'],
+        ['درمان‌ها دردناکه؟', 'با بی‌حسی مناسب و تکنیک‌های امروزی، بیشتر درمان‌ها تقریباً بدون دردن.'],
+        ['هزینه رو کی می‌گید؟', 'بعد از معاینه و قبل از شروع هر مرحله.'],
+        ['ایمپلنت یا پروتز چند جلسه طول می‌کشه؟', 'بسته به وضعیت دهان و نوع درمان فرق می‌کنه؛ بعد از معاینه، برنامه زمان‌بندی رو دقیق می‌گیم.']
+      ],
+      labEy: 'استعلام آنلاین',
+      labH2: 'پیگیری کارهای لابراتواری',
+      labDesc: 'کد پیگیری که در مطب دریافت کرده‌اید را وارد کنید تا وضعیت روکش، بریج، لمینت یا پروتز و زمان تقریبی تحویل را ببینید.',
+      labPh: 'مثلاً: 1001',
+      labBtn: 'بررسی وضعیت',
+      emgEy: 'راهنمای سریع',
+      emgH2: 'در موارد اورژانس دندان چه کنیم؟',
+      emgBtn: 'تماس فوری: ',
+      emgCards: [
+        ['درد شدید و ناگهانی', 'در صورت نداشتن حساسیت دارویی یا منع پزشکی، ابتدا می‌توان از ترکیب ژلوفن ۴۰۰ و استامینوفن ۵۰۰ (طبق نظر پزشک) استفاده کرد و روی گونه کمپرس سرد گذاشت. از قرار دادن آسپرین یا مواد سوزاننده روی لثه خودداری کنید.'],
+        ['شکستن یا بیرون آمدن دندان', 'دندان را از تاج بگیرید (نه ریشه)، در شیر سرد یا سرم شست‌وشو قرار دهید و در کمترین زمان برای معاینه مراجعه کنید.'],
+        ['تورم لثه یا صورت', 'روی ناحیه متورم کمپرس سرد بگذارید و از گرما دادن خودداری کنید. در صورت تب یا مشکل در بلع، سریعاً به مراکز درمانی مراجعه کنید.']
+      ],
+      ctEy: 'تماس و نوبت‌دهی',
+      ctH2: 'نوبتت رو همین حالا بگیر',
+      wa: 'واتساپ',
+      tg: 'تلگرام',
+      ciAddrLbl: 'آدرس',
+      ciHrsLbl: 'ساعت کاری',
+      ciHrsVal: 'صبح‌ها ۹ تا ۱ و عصرها ۴ تا ۸',
+      mapBtn: 'مسیریابی روی گوگل‌مپ ↗',
+      mapChips: ['گوگل‌مپ ↗', 'نشان ↗', 'بلد ↗'],
+      formH3: 'درخواست تماس برای نوبت',
+      formP: 'اطلاعاتت رو بگذار تا برای هماهنگی ساعت ویزیت تماس بگیریم.',
+      lblName: 'نام و نام خانوادگی',
+      phName: 'مثلاً: علی محمدی',
+      lblPhone: 'شماره تماس',
+      lblService: 'خدمت مورد نظر',
+      lblShift: 'زمان مناسب',
+      shifts: ['صبح (۹ تا ۱)', 'عصر (۴ تا ۸)', 'فرقی نمی‌کند'],
+      formBtn: 'ثبت درخواست نوبت',
+      footerMain: '© دکتر شاهین عبرت، دندانپزشک ماکو — تمامی حقوق محفوظ است',
+      footerSub: 'شماره نظام پزشکی: ۱۹۲۷۸۸',
+      openTitle: 'الان مطب باز است',
+      closedTitle: 'مطب فعلاً بسته است',
+      openMorn: function (t) { return 'تا ساعت ۱۳ (' + t + ' مانده)'; },
+      openAft: function (t) { return 'تا ساعت ۲۰ (' + t + ' مانده)'; },
+      closeBef: function (t) { return 'شروع نوبت صبح: ساعت ۹ (' + t + ' دیگر)'; },
+      closeMid: function (t) { return 'شروع نوبت عصر: ساعت ۱۶ (' + t + ' دیگر)'; },
+      closeNight: 'شروع نوبت بعدی: فردا ساعت ۹',
+      fmtTime: function (h, m) {
+        function fa(n){ return String(n).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+        if (h > 0 && m > 0) return fa(h) + ' ساعت و ' + fa(m) + ' دقیقه';
+        if (h > 0) return fa(h) + ' ساعت';
+        return fa(m) + ' دقیقه';
+      }
+    },
+    tr: {
+      dir: 'ltr',
+      title: 'Dt. Shahin Ebrat | Maku Diş Hekimi',
+      logo: 'Dt. Shahin Ebrat',
+      nav: { sv: 'Hizmetler', about: 'Hakkında', blog: 'Bilgiler', faq: 'SSS', lab: 'Lab Takip', emg: 'Acil', cta: 'Randevu Al' },
+      mob: { sv: 'Hizmetler', about: 'Hakkında', blog: 'Bilgiler', faq: 'Sık Sorulan Sorular', lab: 'Laboratuvar Takip', emg: 'Acil Rehberi', contact: 'Randevu ve İletişim' },
+      heroEy: "Maku'da Diş Kliniği",
+      heroH1: 'Her gün <em class="nm">severek</em> gülümseyeceğin bir gülüş',
+      heroLead: 'Kanal tedavisi, dolgu, protez, cerrahi, implant ve estetik işlemler; sakin ve tamamen hijyenik bir klinikte. Her işlemden önce süreç ve ücret şeffafça paylaşılır.',
+      heroCta1: 'Randevu Al',
+      heroCta2: 'Hizmetleri Gör',
+      figcap: 'Dt. Shahin Ebrat · Diş Hekimi',
+      hrsLbl: 'Çalışma Saatleri',
+      hrsVal: 'Sabah 09:00 – 13:00<br>Öğleden sonra 16:00 – 20:00',
+      callLbl: 'Bizi Arayın',
+      addrLbl: 'Adres',
+      addrShort: 'Maku, Fecr Hastanesi aşağısı, Sam Binası, Kat 1',
+      eduLbl: 'Eğitim',
+      eduVal: 'Tebriz Tıp Bilimleri Üniversitesi (2015 girişli)',
+      svEy: 'Hizmetler',
+      svH2: 'Neler yapıyoruz?',
+      services: [
+        ['Kanal Tedavisi', 'Etkili anestezi ve kanal tedavisi ile derin çürük veya hasarlı dişlerin korunması.', 'Randevu al →'],
+        ['Dolgu / Restorasyon', 'Çürük veya kırık dişlerin diş rengine uyumlu malzemelerle onarılması.', 'Randevu al →'],
+        ['Protez', 'Diş fonksiyonunu ve görünümünü yenilemek için kaplama, köprü ve protez çözümleri.', 'Randevu al →'],
+        ['Cerrahi', 'Tam hijyen kurallarına uyarak özenli diş çekimi ve ağız cerrahisi.', 'Randevu al →'],
+        ['İmplant', 'Kaybedilen dişler için uzun ömürlü ve doğal görünümlü çözümler.', 'Danışma randevusu →'],
+        ['Estetik Diş Hekimliği', 'Yüzünüze ve zevkinize uygun beyazlatma, lamina ve gülüş tasarımı.', 'Estetik danışma →']
+      ],
+      abEy: 'Doktor Hakkında',
+      abH2: 'Dt. <span class="nm" style="color:var(--acc);font-size:1.1em">Shahin Ebrat</span>',
+      medBadge: 'Tıp Sicil No: 192788',
+      abBio: "Tebriz Tıp Bilimleri Üniversitesi (2015 girişli) mezunu diş hekimi. Zencan'daki iki yıllık mesleki çalışmanın ardından 2023 baharından beri Maku'da hizmet veriyorum. Hedefimiz sakin, mümkün olduğunca ağrısız ve şeffaf bir tedavi sunmaktır.",
+      tl: [
+        ['2015 (1394)', 'Tebriz Tıp Bilimleri Üniversitesi giriş'],
+        ['Bahar 2021 (1400)', 'Diş hekimliği fakültesinden mezuniyet'],
+        ['2021 – 2023', "Zencan'da mesleki çalışma"],
+        ['Bahar 2023 (1402)', "Maku'da klinik hizmeti başlangıcı"]
+      ],
+      whyH3: 'Tedavi Yaklaşımımız ve Ödeme',
+      why: [
+        ['Tedavi öncesi şeffaflık', 'Muayeneden sonra ve başlamadan önce tüm aşamalar ve ücret net olarak açıklanır.'],
+        ['Tam hijyen ve sterilizasyon', 'Her aşamada sakin bir ortam ve standart enfeksiyon kontrolü.'],
+        ['Etkili anestezi ve hasta konforu', 'Önceliğimiz kaygıyı azaltmak ve mümkün olduğunca ağrısız tedavi sağlamaktır.'],
+        ['Tamamlayıcı sigorta ve ödeme', 'Tamamlayıcı sigortalar için resmi fatura ve çok seanslı tedavilerde aşamalı ödeme imkânı.']
+      ],
+      revEy: 'Hasta Yorumları',
+      revH2: 'Hastalarımızın deneyimleri',
+      blEy: 'Bilgilendirme',
+      blH2: 'Ağız ve diş sağlığı rehberi',
+      blBtn: 'Devamını oku →',
+      blogCards: [
+        ['Günlük Bakım', 'Diş ipi; neden sadece fırçalamak yeterli değil?', 'Diş fırçası diş aralarına ulaşmaz. Diş ipi bu bölgelerin temizlenmesine yardımcı olur.'],
+        ['Tedavi Sonrası', 'Ağız cerrahisi sonrası ne yapmalıyız?', 'Ameliyat sonrası ilk saatlerde ve günlerde dikkat edilmesi gereken önemli noktalar.'],
+        ['Estetik', 'Diş beyazlatma ne kadar kalıcıdır?', 'Sonucun kalıcılığını etkileyen faktörler ve koruma yöntemleri.']
+      ],
+      fqEy: 'Sık Sorulan Sorular',
+      fqH2: 'Merak ettikleriniz',
+      faqs: [
+        ['Ne sıklıkla kontrole gelmeliyim?', 'Genellikle her 6 ayda bir; hekim durumunuza göre belirler.'],
+        ['Tedaviler ağrılı mı?', 'Uygun anestezi ve modern tekniklerle çoğu tedavi neredeyse ağrısızdır.'],
+        ['Ücret ne zaman bildirilir?', 'Muayeneden sonra ve herhangi bir aşamaya başlamadan önce.'],
+        ['İmplant veya protez kaç seans sürer?', 'Ağız durumuna ve tedavi türüne göre değişir; muayene sonrası net takvim paylaşılır.']
+      ],
+      labEy: 'Online Sorgulama',
+      labH2: 'Laboratuvar İşleri Takibi',
+      labDesc: 'Klinikten aldığınız takip kodunu girerek kaplama, köprü, lamina veya protezinizin durumunu ve tahmini teslim süresini görün.',
+      labPh: 'Örn: 1001',
+      labBtn: 'Durumu Kontrol Et',
+      emgEy: 'Hızlı Rehber',
+      emgH2: 'Diş acil durumlarında ne yapmalı?',
+      emgBtn: 'Acil Arama: ',
+      emgCards: [
+        ['Şiddetli ve ani ağrı', 'İlaç alerjisi veya tıbbi bir engel yoksa, önce hekim görüşüne göre ibuprofen 400 mg ve parasetamol 500 mg kombinasyonu kullanılabilir; yanağa soğuk kompres uygulanabilir. Diş etine aspirin koymayın.'],
+        ['Kırılan veya yerinden çıkan diş', 'Dişi kökünden değil kuron (üst) kısmından tutun, soğuk süte veya serum fizyolojiğe koyun ve en kısa sürede kliniğe başvurun.'],
+        ['Diş eti veya yüz şişliği', 'Şiş bölgeye soğuk kompres uygulayın, sıcak uygulamaktan kaçının. Ateş veya yutkunma güçlüğü varsa derhal bir sağlık kuruluşuna gidin.']
+      ],
+      ctEy: 'İletişim ve Randevu',
+      ctH2: 'Randevunuzu hemen alın',
+      wa: 'WhatsApp',
+      tg: 'Telegram',
+      ciAddrLbl: 'Adres',
+      ciHrsLbl: 'Çalışma Saatleri',
+      ciHrsVal: 'Sabah 09:00 – 13:00, Öğleden sonra 16:00 – 20:00',
+      mapBtn: "Google Maps'te Yol Tarifi ↗",
+      mapChips: ['Google Maps ↗', 'Neshan ↗', 'Balad ↗'],
+      formH3: 'Geri Arama / Randevu Talebi',
+      formP: 'Bilgilerinizi bırakın, randevu saatini netleştirmek için sizi arayalım.',
+      lblName: 'Ad Soyad',
+      phName: 'Örn: Ali Yılmaz',
+      lblPhone: 'Telefon Numarası',
+      lblService: 'İstenen Hizmet',
+      lblShift: 'Uygun Zaman',
+      shifts: ['Sabah (09:00–13:00)', 'Öğleden sonra (16:00–20:00)', 'Fark etmez'],
+      formBtn: 'Randevu Talebi Oluştur',
+      footerMain: '© Dt. Shahin Ebrat, Maku Diş Hekimi — Tüm hakları saklıdır',
+      footerSub: 'Tıp Sicil No: 192788',
+      openTitle: 'Klinik şu an açık',
+      closedTitle: 'Klinik şu an kapalı',
+      openMorn: function (t) { return '13:00’e kadar (' + t + ' kaldı)'; },
+      openAft: function (t) { return '20:00’ye kadar (' + t + ' kaldı)'; },
+      closeBef: function (t) { return 'Sabah açılışı: 09:00 (' + t + ' sonra)'; },
+      closeMid: function (t) { return 'Öğleden sonra açılışı: 16:00 (' + t + ' sonra)'; },
+      closeNight: 'Sonraki açılış: Yarın 09:00',
+      fmtTime: function (h, m) {
+        if (h > 0 && m > 0) return h + ' sa ' + m + ' dk';
+        if (h > 0) return h + ' saat';
+        return m + ' dk';
+      }
+    },
+    en: {
+      dir: 'ltr',
+      title: 'Dr. Shahin Ebrat | Dentist in Maku',
+      logo: 'Dr. Shahin Ebrat',
+      nav: { sv: 'Services', about: 'About', blog: 'Articles', faq: 'FAQ', lab: 'Lab Track', emg: 'Emergency', cta: 'Book Now' },
+      mob: { sv: 'Services', about: 'About Doctor', blog: 'Articles', faq: 'FAQ', lab: 'Lab Work Tracking', emg: 'Emergency Guide', contact: 'Book & Contact' },
+      heroEy: 'Dental Clinic in Maku',
+      heroH1: 'A smile you love <em class="nm">every day</em>',
+      heroLead: 'Root canal, fillings, prosthetics, oral surgery, implants, and cosmetic dentistry in a calm, hygienic clinic. Every step and cost is explained clearly before we start.',
+      heroCta1: 'Book Appointment',
+      heroCta2: 'View Services',
+      figcap: 'Dr. Shahin Ebrat · Dentist',
+      hrsLbl: 'Opening Hours',
+      hrsVal: 'Morning: 9 AM – 1 PM<br>Afternoon: 4 PM – 8 PM',
+      callLbl: 'Call Us',
+      addrLbl: 'Address',
+      addrShort: 'Maku, below Fajr Hospital, Sam Building, Floor 1',
+      eduLbl: 'Education',
+      eduVal: 'Tabriz University of Medical Sciences (Class of 2015)',
+      svEy: 'Services',
+      svH2: 'What we offer',
+      services: [
+        ['Root Canal', 'Saving deeply decayed or damaged teeth with root canal therapy and effective anesthesia.', 'Book root canal →'],
+        ['Restorative / Fillings', 'Repairing decayed or chipped teeth with tooth-colored materials.', 'Book restoration →'],
+        ['Prosthetics', 'Crowns, bridges, and dentures to restore natural function and appearance.', 'Book prosthetics →'],
+        ['Oral Surgery', 'Tooth extractions and minor oral surgery with strict hygiene standards.', 'Book surgery →'],
+        ['Implants', 'Long-lasting, natural-looking replacement for missing teeth.', 'Book consultation →'],
+        ['Cosmetic Dentistry', 'Teeth whitening, veneers, and smile design tailored to your face.', 'Book cosmetic consult →']
+      ],
+      abEy: 'About the Doctor',
+      abH2: 'Dr. <span class="nm" style="color:var(--acc);font-size:1.1em">Shahin Ebrat</span>',
+      medBadge: 'Medical Council ID: 192788',
+      abBio: 'Dentist and graduate of Tabriz University of Medical Sciences (2015 cohort). After two years of practice in Zanjan, I have been serving patients in Maku since spring 2023. Our focus is calm, transparent, and comfortable care.',
+      tl: [
+        ['2015 (1394)', 'Admitted to Tabriz University of Medical Sciences'],
+        ['Spring 2021 (1400)', 'Graduated in Dentistry'],
+        ['2021 – 2023', 'Clinical practice in Zanjan'],
+        ['Spring 2023 (1402)', 'Started practice in Maku']
+      ],
+      whyH3: 'Our Approach & Payment',
+      why: [
+        ['Clear plan before starting', 'Full explanation of steps and costs after your exam and before treatment begins.'],
+        ['Strict sterilization & hygiene', 'A calm environment with standard infection-control protocols at every step.'],
+        ['Effective anesthesia & comfort', 'Minimizing anxiety and providing gentle, comfortable dental care.'],
+        ['Insurance & installment options', 'Official invoices for supplemental insurance and staged payment options for multi-visit treatments.']
+      ],
+      revEy: 'Patient Reviews',
+      revH2: 'What patients say',
+      blEy: 'Articles',
+      blH2: 'Dental Care Tips',
+      blBtn: 'Read more →',
+      blogCards: [
+        ['Daily Care', 'Flossing: why brushing alone isn’t enough', 'Toothbrushes miss tight spaces between teeth. Flossing helps keep those areas clean.'],
+        ['Aftercare', 'What to do after oral surgery', 'Essential care tips for the first hours and days after surgery.'],
+        ['Cosmetic', 'How long does teeth whitening last?', 'Key factors affecting longevity and how to maintain your result.']
+      ],
+      fqEy: 'FAQ',
+      fqH2: 'Common Questions',
+      faqs: [
+        ['How often should I get a check-up?', 'Usually every six months; the doctor will recommend what fits you best.'],
+        ['Are treatments painful?', 'With proper anesthesia and modern techniques, most treatments are nearly painless.'],
+        ['When do you share the cost?', 'After your examination and before starting any procedure.'],
+        ['How many visits do implants or crowns take?', 'It depends on your oral condition and treatment plan; exact timing is given after the exam.']
+      ],
+      labEy: 'Online Lookup',
+      labH2: 'Lab Work Tracking',
+      labDesc: 'Enter the tracking code you received at the clinic to check the status and estimated delivery time of your crown, bridge, veneer, or denture.',
+      labPh: 'e.g. 1001',
+      labBtn: 'Check Status',
+      emgEy: 'Quick Guide',
+      emgH2: 'What to do in a dental emergency?',
+      emgBtn: 'Urgent Call: ',
+      emgCards: [
+        ['Severe sudden toothache', 'If you have no drug allergy or contraindication, ibuprofen 400 mg combined with acetaminophen 500 mg may be used per doctor guidance, plus a cold compress on the cheek. Avoid placing aspirin directly on gums.'],
+        ['Broken or knocked-out tooth', 'Hold the tooth by the crown (not the root), place it in cold milk or saline, and come in for an exam as soon as possible.'],
+        ['Gum or facial swelling', 'Apply a cold compress to the swollen area and avoid heat. If you develop a fever or difficulty swallowing, seek urgent medical care immediately.']
+      ],
+      ctEy: 'Contact & Booking',
+      ctH2: 'Book your visit today',
+      wa: 'WhatsApp',
+      tg: 'Telegram',
+      ciAddrLbl: 'Address',
+      ciHrsLbl: 'Opening Hours',
+      ciHrsVal: 'Morning: 9 AM – 1 PM · Afternoon: 4 PM – 8 PM',
+      mapBtn: 'Open in Google Maps ↗',
+      mapChips: ['Google Maps ↗', 'Neshan ↗', 'Balad ↗'],
+      formH3: 'Request a Callback',
+      formP: 'Leave your details and we will contact you to confirm an appointment time.',
+      lblName: 'Full Name',
+      phName: 'e.g. Ali Mohammadi',
+      lblPhone: 'Phone Number',
+      lblService: 'Service',
+      lblShift: 'Preferred Time',
+      shifts: ['Morning (9 AM – 1 PM)', 'Afternoon (4 PM – 8 PM)', 'Flexible'],
+      formBtn: 'Submit Request',
+      footerMain: '© Dr. Shahin Ebrat, Dentist in Maku — All rights reserved',
+      footerSub: 'Medical Council ID: 192788',
+      openTitle: 'Clinic is open now',
+      closedTitle: 'Clinic is closed now',
+      openMorn: function (t) { return 'Open until 1:00 PM (' + t + ' left)'; },
+      openAft: function (t) { return 'Open until 8:00 PM (' + t + ' left)'; },
+      closeBef: function (t) { return 'Opens at 9:00 AM (' + t + ' away)'; },
+      closeMid: function (t) { return 'Opens at 4:00 PM (' + t + ' away)'; },
+      closeNight: 'Opens tomorrow at 9:00 AM',
+      fmtTime: function (h, m) {
+        if (h > 0 && m > 0) return h + 'h ' + m + 'm';
+        if (h > 0) return h + 'h';
+        return m + 'm';
+      }
+    }
+  };
+
+  function setText(sel, val) { var el = document.querySelector(sel); if (el) el.textContent = val; }
+  function setHtml(sel, val) { var el = document.querySelector(sel); if (el) el.innerHTML = val; }
+
+  function updateStatusLang(lang) {
+    var t = D[lang] || D.fa;
+    var nodes = document.querySelectorAll('[data-open-status]');
+    if (!nodes.length) return;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      var h = 0, m = 0;
+      parts.forEach(function (p) {
+        if (p.type === 'hour') h = parseInt(p.value, 10);
+        if (p.type === 'minute') m = parseInt(p.value, 10);
+      });
+      if (h === 24) h = 0;
+      var mins = h * 60 + m;
+      var isOpen = false, title = '', sub = '';
+      if (mins >= 540 && mins < 780) { isOpen = true; title = t.openTitle; sub = t.openMorn(t.fmtTime(Math.floor((780-mins)/60),(780-mins)%60)); }
+      else if (mins >= 960 && mins < 1200) { isOpen = true; title = t.openTitle; sub = t.openAft(t.fmtTime(Math.floor((1200-mins)/60),(1200-mins)%60)); }
+      else if (mins < 540) { title = t.closedTitle; sub = t.closeBef(t.fmtTime(Math.floor((540-mins)/60),(540-mins)%60)); }
+      else if (mins >= 780 && mins < 960) { title = t.closedTitle; sub = t.closeMid(t.fmtTime(Math.floor((960-mins)/60),(960-mins)%60)); }
+      else { title = t.closedTitle; sub = t.closeNight; }
+      nodes.forEach(function (el) {
+        el.classList.toggle('open', isOpen);
+        el.classList.toggle('closed', !isOpen);
+        var te = el.querySelector('.st-title'), se = el.querySelector('.st-sub');
+        if (te) te.textContent = title;
+        if (se) se.textContent = sub;
+      });
+    } catch (e) {}
+  }
+
+  function applyLang(lang) {
+    if (!D[lang]) lang = 'fa';
+    var t = D[lang];
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', t.dir);
+    document.title = t.title;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+
+    setText('.logo', t.logo);
+    ['sv', 'about', 'blog', 'faq', 'lab', 'emg'].forEach(function (k) {
+      setText('nav.desk a[href="#' + k + '"]', t.nav[k]);
+      setText('nav.mob-nav a[href="#' + k + '"]', t.mob[k]);
+    });
+    setText('.hdr-cta', t.nav.cta);
+    setText('nav.mob-nav a[href="#contact"]', t.mob.contact);
+
+    setText('.ta .ey', t.heroEy);
+    setHtml('.ta h1', t.heroH1);
+    setText('.ta .lead', t.heroLead);
+    setText('.ta .cta .g', t.heroCta1);
+    setText('.ta .cta .wo', t.heroCta2);
+    setText('.tb figcaption', t.figcap);
+    setText('.tc .k', t.hrsLbl);
+    setHtml('.tc b', t.hrsVal);
+    setText('.td .k', t.callLbl);
+    setText('.te .k', t.addrLbl);
+    setText('.te b', t.addrShort);
+    setText('.tf .k', t.eduLbl);
+    setText('.tf b', t.eduVal);
+
+    setText('#sv .ey', t.svEy);
+    setText('#sv h2', t.svH2);
+    document.querySelectorAll('#sv .sv2').forEach(function (card, i) {
+      if (!t.services[i]) return;
+      var h3 = card.querySelector('h3'), p = card.querySelector('p'), a = card.querySelector('.sv-link');
+      if (h3) h3.textContent = t.services[i][0];
+      if (p) p.textContent = t.services[i][1];
+      if (a) a.textContent = t.services[i][2];
+    });
+
+    setText('#about .ey', t.abEy);
+    setHtml('#about h2', t.abH2);
+    setText('.med-badge span', t.medBadge);
+    setText('#about .two > div > p', t.abBio);
+    document.querySelectorAll('#about .tl2 li').forEach(function (li, i) {
+      if (!t.tl[i]) return;
+      li.innerHTML = '<b>' + t.tl[i][0] + '</b>' + t.tl[i][1];
+    });
+    setText('.why-card h3', t.whyH3);
+    document.querySelectorAll('.why-list li').forEach(function (li, i) {
+      if (!t.why[i]) return;
+      var b = li.querySelector('b'), s = li.querySelector('span');
+      if (b) b.textContent = t.why[i][0];
+      if (s) s.textContent = t.why[i][1];
+    });
+
+    setText('#rev .ey', t.revEy);
+    setText('#rev h2', t.revH2);
+    setText('#blog .ey', t.blEy);
+    setText('#blog h2', t.blH2);
+    document.querySelectorAll('#blog .ac').forEach(function (ac, i) {
+      if (!t.blogCards[i]) return;
+      var tg = ac.querySelector('.tg'), h3 = ac.querySelector('h3'), p = ac.querySelector('p'), btn = ac.querySelector('.art-btn');
+      if (tg) tg.textContent = t.blogCards[i][0];
+      if (h3) h3.textContent = t.blogCards[i][1];
+      if (p) p.textContent = t.blogCards[i][2];
+      if (btn) btn.textContent = t.blBtn;
+    });
+
+    setText('#faq .ey', t.fqEy);
+    setText('#faq h2', t.fqH2);
+    document.querySelectorAll('#faq details').forEach(function (d, i) {
+      if (!t.faqs[i]) return;
+      var sum = d.querySelector('summary'), p = d.querySelector('p');
+      if (sum) sum.innerHTML = t.faqs[i][0] + '<span class="pl" aria-hidden="true">+</span>';
+      if (p) p.textContent = t.faqs[i][1];
+    });
+
+    setText('#lab .ey', t.labEy);
+    setText('#lab h2', t.labH2);
+    setText('#lab .lab-box > div > p', t.labDesc);
+    var labIn = document.getElementById('labCode');
+    if (labIn) labIn.placeholder = t.labPh;
+    setText('#labForm button', t.labBtn);
+
+    setText('#emg .ey', t.emgEy);
+    setText('#emg h2', t.emgH2);
+    setHtml('#emg .emg-hd a', t.emgBtn + '<span dir="ltr" style="unicode-bidi:isolate">04434200111</span>');
+    document.querySelectorAll('#emg .emg-card').forEach(function (c, i) {
+      if (!t.emgCards[i]) return;
+      var b = c.querySelector('b'), p = c.querySelector('p');
+      if (b) b.textContent = t.emgCards[i][0];
+      if (p) p.textContent = t.emgCards[i][1];
+    });
+
+    setText('#contact .ey', t.ctEy);
+    setText('#contact h2', t.ctH2);
+    setText('.msg-btn.wa span', t.wa);
+    setText('.msg-btn.tg-btn span', t.tg);
+    var cis = document.querySelectorAll('#contact .ci');
+    if (cis[0]) { cis[0].querySelector('b').textContent = t.ciAddrLbl; cis[0].querySelector('span:last-child').textContent = t.addrShort; }
+    if (cis[1]) { cis[1].querySelector('b').textContent = t.ciHrsLbl; cis[1].querySelector('span:last-child').textContent = t.ciHrsVal; }
+    setText('#contact .map span', t.addrShort);
+    setText('#contact .map a', t.mapBtn);
+    document.querySelectorAll('#contact .map-chip').forEach(function (mc, i) {
+      if (t.mapChips[i]) mc.textContent = t.mapChips[i];
+    });
+
+    setText('#cbForm h3', t.formH3);
+    setText('#cbForm > p', t.formP);
+    setText('label[for="fName"]', t.lblName);
+    var fn = document.getElementById('fName'); if (fn) fn.placeholder = t.phName;
+    setText('label[for="fPhone"]', t.lblPhone);
+    setText('label[for="fService"]', t.lblService);
+    setText('label[for="fShift"]', t.lblShift);
+    document.querySelectorAll('#fShift option').forEach(function (op, i) {
+      if (t.shifts[i]) op.textContent = t.shifts[i];
+    });
+    setText('#cbForm button[type="submit"]', t.formBtn);
+
+    var ft = document.querySelector('footer');
+    if (ft) ft.innerHTML = t.footerMain + '<span class="f-sub">' + t.footerSub + '</span>';
+
+    updateStatusLang(lang);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  var initial = 'fa';
+  try {
+    var sv = localStorage.getItem('lang');
+    if (sv === 'tr' || sv === 'en' || sv === 'fa') initial = sv;
+  } catch (e) {}
+  if (initial !== 'fa') applyLang(initial);
+  setInterval(function () {
+    var cur = document.documentElement.getAttribute('lang') || 'fa';
+    if (cur !== 'fa') updateStatusLang(cur);
+  }, 60000);
 })();
 </script>
 </body>
