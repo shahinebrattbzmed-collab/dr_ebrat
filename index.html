@@ -706,6 +706,51 @@ h2 { font-size: clamp(1.85rem, 4.4vw, 2.85rem); line-height: 1.45; margin-bottom
   gap: 10px;
 }
 .notice-bar.show { display: flex; }
+.notice-badge { display: none; font-size: 1.15rem; line-height: 1; flex: 0 0 auto; }
+.notice-bar[class*="theme-"] {
+  border-width: 1.5px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .14);
+  color: #fff;
+  padding: 13px 20px;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  text-align: center;
+}
+.notice-bar[class*="theme-"] .ico-sm { display: none; }
+.notice-bar[class*="theme-"] .notice-badge { display: inline-flex; }
+.notice-bar[class*="theme-"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px);
+  pointer-events: none;
+}
+.notice-bar[class*="theme-"] > * { position: relative; z-index: 1; }
+html[data-theme="dark"] .notice-bar.theme-christmas,
+.notice-bar.theme-christmas {
+  background: linear-gradient(125deg, #14532d 0%, #166534 44%, #991b1b 100%);
+  border-color: #facc15;
+  color: #fffbeb;
+}
+html[data-theme="dark"] .notice-bar.theme-nowruz,
+.notice-bar.theme-nowruz {
+  background: linear-gradient(125deg, #065f46 0%, #0d9488 60%, #15803d 100%);
+  border-color: #fde047;
+  color: #fefce8;
+}
+html[data-theme="dark"] .notice-bar.theme-yalda,
+.notice-bar.theme-yalda {
+  background: linear-gradient(125deg, #7f1d1d 0%, #9f1239 55%, #14532d 100%);
+  border-color: #fbbf24;
+  color: #fff1f2;
+}
+html[data-theme="dark"] .notice-bar.theme-eid,
+.notice-bar.theme-eid {
+  background: linear-gradient(125deg, #0f766e 0%, #0369a1 55%, #1e3a8a 100%);
+  border-color: #facc15;
+  color: #f0fdfa;
+}
 :root[data-theme="dark"] .notice-bar { color: #fde68a; background: rgba(245, 158, 11, .16); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .notice-bar { color: #fde68a; background: rgba(245, 158, 11, .16); }
@@ -1259,6 +1304,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
 <main id="top">
   <div class="notice-bar" id="noticeBar" role="status" aria-live="polite">
     <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span class="notice-badge" id="noticeBadge" aria-hidden="true"></span>
     <span id="noticeText"></span>
   </div>
   <div class="bn">
@@ -2010,7 +2056,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
         });
         var hasLabels = cols.some(function (l) { return l !== ''; });
         var rows = table.rows;
-        var headerTokens = ['active','message','name','rating','text','code','type','status','eta'];
+        var headerTokens = ['active','message','theme','name','rating','text','code','service','status','eta'];
         if (!hasLabels && rows.length) {
           var firstVals = (rows[0].c || []).map(function (_, idx) {
             return cellVal(rows[0], idx).toLowerCase();
@@ -2043,6 +2089,27 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       return (a === 'true' || a === '1' || a === 'yes' || a === 'بله') && r.message;
     });
     if (activeRow) {
+      var rawTheme = String(activeRow.theme || (activeRow._raw && activeRow._raw[2]) || '').trim().toLowerCase();
+      var badge = document.getElementById('noticeBadge');
+      bar.classList.remove('theme-christmas', 'theme-nowruz', 'theme-yalda', 'theme-eid');
+      var themeMap = [
+        { cls: 'theme-christmas', ico: '🎄', keys: ['christmas', 'xmas', 'newyear', 'new year', 'کریسمس', 'سال نو میلادی', 'ژانویه'] },
+        { cls: 'theme-nowruz', ico: '🌱', keys: ['nowruz', 'norooz', 'نوروز', 'بهار'] },
+        { cls: 'theme-yalda', ico: '🍉', keys: ['yalda', 'یلدا', 'شب یلدا'] },
+        { cls: 'theme-eid', ico: '✨', keys: ['eid', 'عید', 'فطر', 'قربان', 'غدیر'] }
+      ];
+      var matchedTheme = null;
+      if (rawTheme) {
+        matchedTheme = themeMap.find(function (t) {
+          return t.keys.some(function (k) { return rawTheme.indexOf(k) !== -1; });
+        });
+      }
+      if (matchedTheme) {
+        bar.classList.add(matchedTheme.cls);
+        if (badge) badge.textContent = matchedTheme.ico;
+      } else if (badge) {
+        badge.textContent = '';
+      }
       txt.textContent = activeRow.message;
       bar.classList.add('show');
     }
