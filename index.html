@@ -705,6 +705,9 @@ h2 { font-size: clamp(1.85rem, 4.4vw, 2.85rem); line-height: 1.45; margin-bottom
   align-items: center;
   gap: 10px;
 }
+.notice-stack { display: flex; flex-direction: column; gap: 10px; max-width: 1060px; width: calc(100% - 44px); margin: 14px auto 0; }
+.notice-stack:empty { display: none; margin: 0; }
+.notice-stack .notice-bar { width: 100%; margin: 0; }
 .notice-bar.show { display: flex; }
 .notice-badge { display: none; font-size: 1.15rem; line-height: 1; flex: 0 0 auto; }
 .notice-bar[class*="theme-"] {
@@ -1302,11 +1305,7 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
 </header>
 
 <main id="top">
-  <div class="notice-bar" id="noticeBar" role="status" aria-live="polite">
-    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    <span class="notice-badge" id="noticeBadge" aria-hidden="true"></span>
-    <span id="noticeText"></span>
-  </div>
+  <div class="notice-stack" id="noticeStack" role="status" aria-live="polite"></div>
   <div class="bn">
     <div class="ta">
       <div class="ey">دندانپزشکی در ماکو</div>
@@ -2079,25 +2078,26 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       });
   }
 
-  // Load notice banner
+  // Load notice banner(s) — supports multiple active rows simultaneously
   fetchSheetTab('notice').then(function (rows) {
-    var bar = document.getElementById('noticeBar');
-    var txt = document.getElementById('noticeText');
-    if (!bar || !txt || !rows.length) return;
-    var activeRow = rows.find(function (r) {
+    var stack = document.getElementById('noticeStack');
+    if (!stack || !rows.length) return;
+    var activeRows = rows.filter(function (r) {
       var a = String(r.active || '').toLowerCase();
       return (a === 'true' || a === '1' || a === 'yes' || a === 'بله') && r.message;
     });
-    if (activeRow) {
-      var rawTheme = String(activeRow.theme || (activeRow._raw && activeRow._raw[2]) || '').trim().toLowerCase();
-      var badge = document.getElementById('noticeBadge');
-      bar.classList.remove('theme-christmas', 'theme-nowruz', 'theme-yalda', 'theme-eid');
-      var themeMap = [
-        { cls: 'theme-christmas', ico: '🎄', keys: ['christmas', 'xmas', 'newyear', 'new year', 'کریسمس', 'سال نو میلادی', 'ژانویه'] },
-        { cls: 'theme-nowruz', ico: '🌱', keys: ['nowruz', 'norooz', 'نوروز', 'بهار'] },
-        { cls: 'theme-yalda', ico: '🍉', keys: ['yalda', 'یلدا', 'شب یلدا'] },
-        { cls: 'theme-eid', ico: '✨', keys: ['eid', 'عید', 'فطر', 'قربان', 'غدیر'] }
-      ];
+    if (!activeRows.length) return;
+    var themeMap = [
+      { cls: 'theme-christmas', ico: '🎄', keys: ['christmas', 'xmas', 'newyear', 'new year', 'کریسمس', 'سال نو میلادی', 'ژانویه'] },
+      { cls: 'theme-nowruz', ico: '🌱', keys: ['nowruz', 'norooz', 'نوروز', 'بهار'] },
+      { cls: 'theme-yalda', ico: '🍉', keys: ['yalda', 'یلدا', 'شب یلدا'] },
+      { cls: 'theme-eid', ico: '✨', keys: ['eid', 'عید', 'فطر', 'قربان', 'غدیر'] }
+    ];
+    stack.innerHTML = '';
+    activeRows.forEach(function (row) {
+      var bar = document.createElement('div');
+      bar.className = 'notice-bar show';
+      var rawTheme = String(row.theme || (row._raw && row._raw[2]) || '').trim().toLowerCase();
       var matchedTheme = null;
       if (rawTheme) {
         matchedTheme = themeMap.find(function (t) {
@@ -2106,13 +2106,19 @@ footer .f-sub { display: block; margin-top: 4px; font-size: .8rem; opacity: .9; 
       }
       if (matchedTheme) {
         bar.classList.add(matchedTheme.cls);
-        if (badge) badge.textContent = matchedTheme.ico;
-      } else if (badge) {
-        badge.textContent = '';
+        var badge = document.createElement('span');
+        badge.className = 'notice-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = matchedTheme.ico;
+        bar.appendChild(badge);
+      } else {
+        bar.innerHTML = '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
       }
-      txt.textContent = activeRow.message;
-      bar.classList.add('show');
-    }
+      var txt = document.createElement('span');
+      txt.textContent = row.message;
+      bar.appendChild(txt);
+      stack.appendChild(bar);
+    });
   }).catch(function () {});
 
   // Load patient reviews
